@@ -6,7 +6,7 @@
 
   root.innerHTML = `<div id="app">
     <div class="bar-top"><div class="row"><img class="logo-img" src="../assets/logo-nutribites.png" alt="Nutribites" style="height:40px;width:auto">
-      <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--mu)">${esc(user.nombre.split(' ')[0])}</span><button class="btn sm" id="out">Salir</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">${esc(user.nombre.split(' ')[0])}</span><button class="btn sm" id="out">Salir</button></div></div>
       <div class="prog"><b id="pg">0/0</b><span style="color:var(--mu)" id="pgs"></span></div>
       <div class="bar" style="margin-top:8px"><i id="pb" style="width:0;background:var(--or)"></i></div></div>
     <div id="mapa"></div><div class="sheet" id="sheet"></div></div>`;
@@ -57,7 +57,7 @@
         <div class="acts" style="margin-bottom:0"><a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}&travelmode=driving">Cómo llegar</a><button class="btn" data-o="${next.id}">Abrir visita</button></div></div>`;
     } else {
       const v = D.pedidos.filter(p => p.vendedor_id === user.id);
-      html += `<div class="next" style="border-color:rgba(61,220,132,.5);background:rgba(61,220,132,.08)"><small style="color:var(--gr)">Ruta completada</small><h2>¡Buen trabajo, ${esc(user.nombre.split(' ')[0])}!</h2><span style="color:var(--mu)">${v.length} pedidos · ${NB.money(v.reduce((s, p) => s + p.total, 0))} vendidos hoy</span></div>`;
+      html += `<div class="next fin"><small>Ruta completada</small><h2>¡Buen trabajo, ${esc(user.nombre.split(' ')[0])}!</h2><span style="color:var(--mu)">${v.length} pedidos · ${NB.money(v.reduce((s, p) => s + p.total, 0))} vendidos hoy</span></div>`;
     }
     html += ps.map(p => {
       const c = cli(p.cliente_id) || {}, pd = ped(p.id), cls = p.estado === 'visitado' ? 'done' : p.estado === 'no_compra' ? 'skip' : '';
