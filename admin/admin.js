@@ -21,6 +21,7 @@
     pin: sv('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
     phone: sv('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
     check: sv('<path d="M5 12l5 5 9-10"/>'), warn: sv('<path d="M12 4l9 16H3zM12 10v4M12 17h0"/>'), chart: sv('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),
+    download: sv('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
     inbox: sv('<path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/>')
   };
   const NAV = [['resumen', 'Panel', 'grid'], ['rutas', 'Asignar rutas', 'route'], ['ventas', 'Ventas', 'dollar'], ['propuestas', 'Propuestas', 'inbox'], ['clientes', 'Clientes', 'store'], ['productos', 'Productos', 'box']];
@@ -33,10 +34,23 @@
       ${NAV.map(n => `<a class="t" data-v="${n[0]}">${I[n[2]]}${n[1]}${n[0] === 'propuestas' ? '<i class="nb" id="pBadge"></i>' : ''}</a>`).join('')}
       <div class="sp"></div>
       ${NB.data.demo ? `<a class="t" id="rst">${I.route}Reiniciar demo</a>` : ''}
+      <a class="t" id="inst">${I.download}Instalar app</a>
       <a class="t" id="out">${I.out}Cerrar sesión</a>
     </nav><main id="main"></main></div>`;
   const main = document.getElementById('main');
   root.querySelectorAll('nav a.t[data-v]').forEach(a => a.onclick = () => show(a.dataset.v));
+  // Instalar como app en la pantalla de inicio
+  const yaApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const inst = document.getElementById('inst'); inst.style.display = yaApp ? 'none' : '';
+  inst.onclick = async () => {
+    if (window.__bip) { window.__bip.prompt(); try { await window.__bip.userChoice; } catch (e) { } window.__bip = null; return; }
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    NB.modal(`<h2>Instalar Nutribites</h2><img src="../assets/logo-nutribites.png" alt="" style="display:block;width:180px;margin:6px auto 12px">
+      <p style="margin-bottom:10px">Así tendrás el panel como una app, con el logo en tu pantalla de inicio:</p>
+      <div class="card pad" style="margin-bottom:10px"><b>${ios ? '📱 En iPhone o iPad (Safari)' : '📱 En Android (Chrome)'}</b><br>${ios ? 'Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba) y elige <b>Agregar a inicio</b>.' : 'Toca el menú <b>⋮</b> y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.'}</div>
+      <div class="card pad"><b>${ios ? '🤖 En Android' : '🍎 En iPhone'}</b><br>${ios ? 'Chrome: menú ⋮ → Instalar app.' : 'Safari: Compartir → Agregar a inicio.'}<br><b>💻 En computador:</b> el ícono de instalar al final de la barra de direcciones.</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn pri" id="ok">Entendido</button></div>`, (el, close) => { el.querySelector('#ok').onclick = close; });
+  };
   document.getElementById('out').onclick = async () => { await NB.data.logout(); location.reload(); };
   const rst = document.getElementById('rst'); if (rst) rst.onclick = async () => { if (confirm('¿Volver a los datos de ejemplo?')) { await NB.data.reiniciar(); await reload(); show(view); } };
 
