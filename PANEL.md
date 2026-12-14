@@ -40,3 +40,11 @@ Mapa: Leaflet con datos de OpenStreetMap, sin claves. El formulario público usa
 
 Protecciones del link abierto: solo permite insertar (nunca leer), todo queda pendiente, la foto es un JPG de hasta 3 MB, hay un campo trampa para robots y la base limita a 20 envíos por minuto y 300 por hora. Un link abierto no se puede blindar del todo: si ves abuso, el siguiente paso es un código por colaborador.
 Las fotos huérfanas (subidas sin enviar el formulario) conviene borrarlas de vez en cuando en Storage → `nb-fachadas`.
+
+## Instalar el panel como app (pantalla de inicio)
+Solo el panel del dueño (`/admin/`) es instalable; el formulario público y la app del vendedor no.
+- **Android (Chrome):** menú ⋮ → *Instalar app*, o el botón **Instalar app** del menú lateral del panel.
+- **iPhone / iPad (Safari):** *Compartir* → *Agregar a inicio*.
+- **Computador:** el ícono de instalar al final de la barra de direcciones.
+
+El ícono es el logo oficial sobre fondo amarillo (`admin/icons/`). La app abre sin internet con la última copia del panel, pero los datos siempre se piden en línea. Si cambias el logo, regenera los íconos de `admin/icons/` (192, 512, maskable 512, apple-touch 180 y favicon).

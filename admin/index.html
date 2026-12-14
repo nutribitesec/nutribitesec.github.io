@@ -2,7 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFC93C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nutribites">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Nutribites · Panel del dueño</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,7 +151,7 @@
   .ev:last-child{border:0}
   .empty{padding:30px 16px}
   @media(max-width:1100px){
-    body{padding:0;overflow:auto}
+    body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:auto}
     #app{display:block;height:auto;border-radius:0;border-width:0 0 3px;box-shadow:none}
     nav{flex-direction:row;align-items:center;overflow:auto;border-right:0;border-bottom:3px solid var(--ink);padding:10px}
     nav .logo-wrap,nav .usr,nav .srch,nav .inbox,nav .sp{display:none}
@@ -151,10 +159,35 @@
     .mapp{height:520px;margin-bottom:14px}.rc{overflow:visible}
     .kpis{grid-template-columns:1fr 1fr}.grid2,.rutas{grid-template-columns:1fr;height:auto}main{padding:16px}.mapbox{height:380px}
   }
+  /* Celular: mapa y tarjetas más compactos */
+  @media(max-width:700px){
+    main{padding:14px 12px 28px}
+    header.top h1{font-size:24px}
+    .tl{left:10px;top:10px;max-width:calc(100% - 170px);gap:8px}
+    .tl .tt{padding:8px 12px;border-radius:14px}
+    .tl h1{font-size:20px}.tl p,.lg{display:none}
+    .tr{right:10px;top:10px;gap:6px}
+    .tr input[type=date]{height:40px;padding:0 10px;font-size:13px;max-width:128px}
+    .rb{width:40px;height:40px}
+    .br{right:10px;bottom:14px}
+    .mapp{height:430px}
+    .sc{left:10px;right:10px;width:auto;bottom:14px}
+    .kp{gap:10px}.k{padding:12px;border-radius:20px}.k .v{font-size:28px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .vb{grid-template-columns:1fr}
+    .rutas .side{max-height:none}
+    .mapbox{height:340px}
+    table{font-size:13px}th,td{padding:9px 8px}
+  }
 </style>
 </head>
 <body>
 <div id="root"></div>
+<script>
+  // Guarda el aviso de instalación (Chrome/Android) para usarlo en el botón "Instalar app" del panel
+  window.__bip = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; });
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+</script>
 <script src="../assets/vendor/leaflet/leaflet.js"></script>
 <script src="../assets/config.js"></script>
 <script src="../assets/common.js"></script>
