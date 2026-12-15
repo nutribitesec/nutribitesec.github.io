@@ -1,6 +1,6 @@
 // Service worker del panel del dueño (solo /admin/). Red primero: siempre intenta traer la versión nueva y,
 // si no hay internet, abre la última copia guardada del panel. No toca datos de Supabase ni mapas (otros dominios).
-const V = 'nb-admin-v1';
+const V = 'nb-admin-v2';
 const BASE = ['./', 'index.html', 'admin.js', 'manifest.webmanifest', 'icons/icon-192.png',
   '../assets/theme.css', '../assets/kooky.css', '../assets/common.js', '../assets/data.js', '../assets/login.js', '../assets/config.js',
   '../assets/logo-nutribites.png', '../assets/vendor/leaflet/leaflet.js', '../assets/vendor/leaflet/leaflet.css'];

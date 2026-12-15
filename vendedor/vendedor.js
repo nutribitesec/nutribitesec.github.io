@@ -6,10 +6,22 @@
 
   root.innerHTML = `<div id="app">
     <div class="bar-top"><div class="row"><img class="logo-img" src="../assets/logo-nutribites.png" alt="Nutribites" style="height:40px;width:auto">
-      <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">${esc(user.nombre.split(' ')[0])}</span><button class="btn sm" id="out">Salir</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">${esc(user.nombre.split(' ')[0])}</span><button class="btn sm pri" id="inst">⬇ Instalar</button><button class="btn sm" id="out">Salir</button></div></div>
       <div class="prog"><b id="pg">0/0</b><span style="color:var(--mu)" id="pgs"></span></div>
       <div class="bar" style="margin-top:8px"><i id="pb" style="width:0;background:var(--or)"></i></div></div>
     <div id="mapa"></div><div class="sheet" id="sheet"></div></div>`;
+  // Instalar como app en la pantalla de inicio
+  const yaApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const inst = document.getElementById('inst'); if (yaApp) inst.style.display = 'none';
+  inst.onclick = async () => {
+    if (window.__bip) { window.__bip.prompt(); try { await window.__bip.userChoice; } catch (e) { } window.__bip = null; return; }
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    NB.modal(`<h2>Instalar Mi ruta</h2><img src="../assets/logo-nutribites.png" alt="" style="display:block;width:170px;margin:6px auto 12px">
+      <p style="margin-bottom:10px">Así tendrás tu ruta como una app, con el logo en la pantalla de inicio:</p>
+      <div class="info"><b>${ios ? '📱 En iPhone (Safari)' : '📱 En Android (Chrome)'}</b><br>${ios ? 'Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba) y elige <b>Agregar a inicio</b>.' : 'Toca el menú <b>⋮</b> y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.'}</div>
+      <div class="info ok" style="margin-top:0">${ios ? '🤖 Android: Chrome → menú ⋮ → Instalar app.' : '🍎 iPhone: Safari → Compartir → Agregar a inicio.'}</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="ok">Entendido</button></div>`, (el, close) => { el.querySelector('#ok').onclick = close; });
+  };
   document.getElementById('out').onclick = async () => { await NB.data.logout(); location.reload(); };
   map = NB.mapa('mapa', { z: 14, zoom: false }); layer = L.layerGroup().addTo(map);
 

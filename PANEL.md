@@ -41,10 +41,10 @@ Mapa: Leaflet con datos de OpenStreetMap, sin claves. El formulario público usa
 Protecciones del link abierto: solo permite insertar (nunca leer), todo queda pendiente, la foto es un JPG de hasta 3 MB, hay un campo trampa para robots y la base limita a 20 envíos por minuto y 300 por hora. Un link abierto no se puede blindar del todo: si ves abuso, el siguiente paso es un código por colaborador.
 Las fotos huérfanas (subidas sin enviar el formulario) conviene borrarlas de vez en cuando en Storage → `nb-fachadas`.
 
-## Instalar el panel como app (pantalla de inicio)
-Solo el panel del dueño (`/admin/`) es instalable; el formulario público y la app del vendedor no.
-- **Android (Chrome):** menú ⋮ → *Instalar app*, o el botón **Instalar app** del menú lateral del panel.
+## Instalar como app (pantalla de inicio)
+Son instalables el **panel del dueño** (`/admin/`, ícono azul) y la **app del vendedor** (`/vendedor/`, ícono verde). El formulario público `/subir/` no.
+- **Android (Chrome):** menú ⋮ → *Instalar app*, o el botón **Instalar app** (panel) / **⬇ Instalar** (vendedor).
 - **iPhone / iPad (Safari):** *Compartir* → *Agregar a inicio*.
 - **Computador:** el ícono de instalar al final de la barra de direcciones.
 
-El ícono es el logo oficial sobre fondo amarillo (`admin/icons/`). La app abre sin internet con la última copia del panel, pero los datos siempre se piden en línea. Si cambias el logo, regenera los íconos de `admin/icons/` (192, 512, maskable 512, apple-touch 180 y favicon).
+Los íconos son el logo oficial sobre un fondo colorido (rayos y confeti). Se generan con `python3 tools/generar-iconos.py` (requiere Pillow); si cambias el logo, vuelve a correrlo. Las apps abren sin internet con la última copia, pero los datos siempre se piden en línea. Quien ya instaló el ícono anterior debe quitarlo y volver a agregarlo para ver el nuevo.
