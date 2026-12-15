@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 
 INK = (22, 19, 18, 255)
 LOGO = Image.open('assets/logo-nutribites.png').convert('RGBA')
+VERSION = 'v3'                         # súbela cada vez que cambie el diseño: obliga a los teléfonos a bajar los íconos nuevos
 S = 4                                  # supermuestreo para bordes suaves
 M = 512 * S                            # lienzo maestro
 
@@ -65,5 +66,5 @@ def maestro(tema, compacto):
 for tema, carpeta in (('admin', 'admin'), ('vendedor', 'vendedor')):
     normal, mask = maestro(tema, False), maestro(tema, True)
     for nombre, im, px in (('icon-512', normal, 512), ('icon-192', normal, 192), ('apple-touch-icon', normal, 180), ('favicon-64', normal, 64), ('icon-maskable-512', mask, 512)):
-        im.resize((px, px), Image.LANCZOS).save(f'{carpeta}/icons/{nombre}.png', optimize=True)
+        im.resize((px, px), Image.LANCZOS).save(f'{carpeta}/icons/{nombre}-{VERSION}.png', optimize=True)
     print('listo', carpeta)
