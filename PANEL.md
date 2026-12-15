@@ -47,4 +47,4 @@ Son instalables el **panel del dueño** (`/admin/`, ícono azul) y la **app del 
 - **iPhone / iPad (Safari):** *Compartir* → *Agregar a inicio*.
 - **Computador:** el ícono de instalar al final de la barra de direcciones.
 
-Los íconos son el logo oficial sobre un fondo colorido (rayos y confeti). Se generan con `python3 tools/generar-iconos.py` (requiere Pillow); si cambias el logo, vuelve a correrlo. Las apps abren sin internet con la última copia, pero los datos siempre se piden en línea. Quien ya instaló el ícono anterior debe quitarlo y volver a agregarlo para ver el nuevo.
+Los íconos son el logo oficial sobre un fondo colorido (rayos y confeti). Se generan con `python3 tools/generar-iconos.py` (requiere Pillow); si cambias el logo, vuelve a correrlo. Los archivos llevan un sufijo de versión (`-v3`): al cambiar el diseño sube `VERSION` en el script y corre `git mv`/reemplaza las referencias, para que los teléfonos descarguen los íconos nuevos en lugar de la copia guardada. Las apps abren sin internet con la última copia, pero los datos siempre se piden en línea. Quien ya instaló el ícono anterior debe quitarlo y volver a agregarlo para ver el nuevo.
